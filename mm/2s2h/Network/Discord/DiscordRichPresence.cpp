@@ -82,7 +82,8 @@ class DiscordPresenceClient {
     }
 
     void Update() {
-        if (gPlayState != nullptr && gPlayState->sceneId == SCENE_SPOT00) {
+        if (gPlayState != nullptr && gPlayState->sceneId == SCENE_SPOT00 &&
+            gSaveContext.gameMode != GAMEMODE_TITLE_SCREEN) {
             return;
         } // ignore all updates when in Cutscene Scene
         std::lock_guard<std::mutex> lock(mutex);
@@ -179,7 +180,7 @@ class DiscordPresenceClient {
         return std::string(dayName) + (isNight ? " Night, " : " Day, ") + std::to_string(hour12) + meridiem;
     }
 
-    // do not display day and time on discord in clock tower roof, moon, moon trials, or majora's lair
+    // do not display day and time on discord in giants' chamber, clock tower roof, moon, moon trials, or majora's lair
     [[nodiscard]] static bool ShouldDisplayCycleTime(s16 sceneId) {
         switch (sceneId) {
             case SCENE_OKUJOU:
@@ -189,6 +190,7 @@ class DiscordPresenceClient {
             case SCENE_LAST_ZORA:
             case SCENE_LAST_LINK:
             case SCENE_LAST_BS:
+            case SCENE_KYOJINNOMA:
                 return false;
             default:
                 return true;
