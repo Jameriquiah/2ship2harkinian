@@ -2499,4 +2499,7 @@ void Play_Init(GameState* thisx) {
     sJustClosedBomberNotebook = false;
 
     GameInteractor_ExecuteOnSceneInit(sceneIdAbsolute, spawnNum);
+    if (gSaveContext.gameMode == GAMEMODE_TITLE_SCREEN) {
+        GameInteractor_ExecuteOnTitleScreenReady();
+    }
 }
